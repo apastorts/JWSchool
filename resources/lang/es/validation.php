@@ -2,6 +2,9 @@
 
 return [
     'confirmed' => 'Las dos contraseñas no coinciden.',
+    'date_format' => 'La fecha no es válida.',
+    'in' => 'La opción elegida no es válida.',
+    'integer' => 'La opción elegida no es válida.',
     'date' => 'La fecha no es válida.',
     'email' => 'Escriba un correo válido, como nombre@ejemplo.com.',
     'max' => ['string' => 'Use como máximo :max caracteres en :attribute.'],

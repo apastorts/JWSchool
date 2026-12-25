@@ -10,7 +10,10 @@
             <p>{{ optional(Auth::user()->congregation)->name }}
                 @if(Auth::user()->congregation)<a href="{{ route('congregation.edit', Auth::user()) }}">{{ __('ui.people.rename') }}</a>@endif</p>
         </div>
-        <a class="button main" href="{{ route('user.create') }}">{{ __('ui.people.add') }}</a>
+        <div class="page-actions">
+            <a class="button second" href="{{ route('people.import') }}">{{ __('ui.import.link') }}</a>
+            <a class="button main" href="{{ route('user.create') }}">{{ __('ui.people.add') }}</a>
+        </div>
     </div>
     <ul class="list">
         @foreach($users as $user)

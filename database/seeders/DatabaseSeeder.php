@@ -32,11 +32,11 @@ class DatabaseSeeder extends Seeder
         ]);
 
         User::factory()->create([
-          'name' => 'Abel Pastor',
+          'name' => 'Test User',
           'role_id' => 2,
-          'email' => 'apastorts@gmail.com',
-          'password' => bcrypt('donkey'),
-          'sex' => 'Male'
+          'email' => 'test@example.com',
+          'password' => bcrypt('password'),
+          'sex' => 'male'
         ]);
     }
 }

@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\ImportPublishersController;
 use App\Http\Controllers\MeetingController;
 use App\Http\Controllers\SendMailController;
 use App\Http\Controllers\UserController;
@@ -34,6 +35,9 @@ Route::middleware('auth')->group(function () {
     Route::get('/profile', function () {
         return view('auth.profile', ['users' => User::with('role')->orderBy('name')->paginate(20)]);
     })->name('people');
+    Route::get('/profile/import', [ImportPublishersController::class, 'show'])->name('people.import');
+    Route::post('/profile/import', [ImportPublishersController::class, 'store']);
+    Route::get('/profile/import/template', [ImportPublishersController::class, 'template'])->name('people.template');
     Route::get('/profile/{user}', function (User $user) {
         return view('auth.user', ['user' => $user, 'roles' => Role::all()]);
     })->name('user.edit');

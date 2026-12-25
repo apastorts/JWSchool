@@ -10,7 +10,7 @@
             <nav aria-label="{{ __('ui.nav.label') }}">
                 <a href="{{ route('home') }}" @if(request()->routeIs('home')) aria-current="page" @endif>{{ __('ui.nav.week') }}</a>
                 <a href="{{ route('weeks') }}" @if(request()->routeIs('weeks')) aria-current="page" @endif>{{ __('ui.nav.weeks') }}</a>
-                <a href="{{ route('people') }}" @if(request()->routeIs('people', 'user.*', 'congregation.*')) aria-current="page" @endif>{{ __('ui.nav.people') }}</a>
+                <a href="{{ route('people') }}" @if(request()->routeIs('people', 'people.*', 'user.*', 'congregation.*')) aria-current="page" @endif>{{ __('ui.nav.people') }}</a>
             </nav>
             @include('layouts.language')
             <form method="POST" action="{{ route('logout') }}">

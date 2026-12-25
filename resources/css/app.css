@@ -892,6 +892,70 @@ input[type='checkbox'] {
     font-weight: 600;
     border-radius: var(--radius);
 }
+.page-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+input[type='file'] {
+    padding: 7px 14px 7px 7px;
+}
+input[type='file']::file-selector-button {
+    min-height: 32px;
+    margin-right: 12px;
+    padding: 0 14px;
+    border: 0;
+    border-radius: var(--radius);
+    background: var(--indigo);
+    color: #fff;
+    font: inherit;
+    font-size: 0.9375rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+.problems {
+    margin-bottom: 28px;
+    padding: 16px 20px;
+    border: 2px solid var(--cochineal);
+    border-radius: var(--radius);
+    background: var(--paper);
+    overflow-wrap: anywhere;
+}
+.problems li {
+    margin-top: 8px;
+}
+.guide {
+    margin-top: 48px;
+}
+.guide p {
+    margin-top: 12px;
+}
+.guide dl {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    margin: 20px 0;
+}
+.guide dt,
+.guide dd {
+    margin: 0;
+    padding: 10px 20px 10px 0;
+    border-bottom: 1px solid var(--line);
+}
+.guide dt {
+    font-weight: 700;
+}
+@media (max-width: 480px) {
+    .guide dl {
+        display: block;
+    }
+    .guide dt {
+        padding-bottom: 0;
+        border: 0;
+    }
+    .guide dd {
+        padding-top: 2px;
+    }
+}
 .form-actions {
     display: flex;
     gap: 8px;

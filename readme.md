@@ -37,17 +37,24 @@ Needs PHP 8.3 or newer, Composer and Node 22 or newer.
 
 ## Create the first user account
 
+New accounts are added from inside the app, so the first one is created from the terminal. Do this once, after the steps above.
+
 - ``` php artisan tinker ```
+- Change the congregation, name, email and password below to yours, and paste the lines one by one:
 
+```php
+$congregation = App\Congregation::forceCreate(['name' => 'My Congregation']);
+
+foreach (['Elder', 'Ministerial Servant', 'Regular Pioneer', 'Publisher'] as $name) { App\Role::forceCreate(['name' => $name]); }
+
+$elder = App\Role::where('name', 'Elder')->first();
+
+App\User::forceCreate(['name' => 'My Name', 'email' => 'me@example.com', 'password' => Hash::make('choose-a-password'), 'sex' => 'male', 'role_id' => $elder->id, 'congregation_id' => $congregation->id]);
 ```
-$cong = App\Congregation::factory()->create(['name' => 'TODO']);
 
-$role = App\Role::factory()->create(['name' => 'Elder']);
+- Type ``` exit ```, go to http://localhost:8000 and log in with that email and password
 
-$user = App\User::factory()->create(['name' => 'TODO', 'email' => 'todo@example.com', 'congregation_id' => $cong->id, 'role_id' => $role->id, 'password' => bcrypt('secret')]);
-```
-
-Then log in using `todo@example.com` and password `secret`, or whichever settings you used above.
+`sex` is `male` or `female`. The roles are the ones you can choose from when you add a publisher, so write them in your language.
 
 ## Steps to synchronize with jw.org
 
@@ -68,7 +75,18 @@ The assignments come from the Meeting Workbook (EPUB) published on jw.org. Workb
 
 ## Add Publishers
 
-When adding publishers JW School follows the next structure:
+1. Log in and open **Publishers** (**Publicadores**)
+2. Press **Add publisher** (**Añadir publicador**)
+3. Fill in the name, email, role and sex. The new publisher joins your congregation
+4. Write a password only if this person is going to use the app. Without one they still get their assignments by email
+
+### Import them from a CSV file
+
+1. In **Publishers** (**Publicadores**), press **Import CSV** (**Importar CSV**)
+2. Download the template, or make a list with the columns name, email, role and sex. The titles can be in English or Spanish
+3. Choose the file and press **Import publishers** (**Importar publicadores**)
+
+The roles must already exist in the app. Emails already in the app are skipped, so the same file can be imported twice. If a row has a mistake nobody is added, and the page says which rows to correct. Passwords are not imported.
 
 | Type of User               | Notifications | JW School Access |
 | :------------------------: | :-----------: | :--------------: |
