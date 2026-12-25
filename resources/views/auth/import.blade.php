@@ -35,7 +35,7 @@
             <dt>{{ __('ui.form.email') }}</dt>
             <dd>{{ __('ui.import.email_help') }}</dd>
             <dt>{{ __('ui.form.role') }}</dt>
-            <dd>{{ $roles->implode(', ') }}. <a href="{{ route('roles') }}">{{ __('ui.role.add') }}</a></dd>
+            <dd>{{ $roles->implode(', ') }}. {{ __('ui.import.role_help') }} <a href="{{ route('roles') }}">{{ __('ui.role.add') }}</a></dd>
             <dt>{{ __('ui.form.sex') }}</dt>
             <dd>{{ __('ui.form.male') }}, {{ __('ui.form.female') }}</dd>
         </dl>

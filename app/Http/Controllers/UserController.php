@@ -35,7 +35,7 @@ class UserController extends Controller
             'name' => ['required', 'string', 'max:255'],
             'email' => $email,
             'password' => ['confirmed'],
-            'sex' => 'required'
+            'sex' => 'required|in:male,female'
         ]);
 
         $user->name = request('name');
@@ -43,9 +43,9 @@ class UserController extends Controller
         if(request('password')){
             $user->password = Hash::make(request('password'));
         }
-        $user->role_id = Role::idFrom($data);
         $user->sex = request('sex');
         $user->save();
+        $user->roles()->sync(Role::idsFrom($data));
 
         return redirect('/profile')->with('status', __('ui.people.saved'));
     }

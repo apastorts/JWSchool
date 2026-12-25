@@ -3,7 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Meeting;
+use App\MeetingService;
 use App\Notifications\TalkAssignment;
+use Illuminate\Validation\ValidationException;
 
 class SendMailController extends Controller
 {
@@ -12,6 +14,10 @@ class SendMailController extends Controller
      */
     public function __invoke(Meeting $meeting)
     {
+        if ($problems = MeetingService::problems($meeting->talks, $meeting->only(MeetingService::ROLES))) {
+            throw ValidationException::withMessages(['talks' => $problems]);
+        }
+
         foreach ($meeting->talks as $talk) {
             if ($talk->user) {
                 $talk->user->notify(new TalkAssignment($talk, $talk->user));

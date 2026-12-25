@@ -60,10 +60,29 @@ class ImportPublishersTest extends TestCase
             'name' => 'María Núñez',
             'email' => 'maria@example.com',
             'sex' => 'female',
-            'role_id' => Role::where('name', 'Siervo Ministerial')->value('id'),
             'congregation_id' => $this->admin->congregation_id,
             'password' => null,
         ]);
+        $this->assertSame(['Siervo Ministerial'], $this->rolesOf('maria@example.com'));
+    }
+
+    #[Test]
+    public function several_roles_are_separated_by_commas()
+    {
+        Role::factory()->create(['name' => 'Precursor, auxiliar']);
+
+        $this->import("name;email;role;sex\nLuis;luis@example.com;anciano, Siervo Ministerial, anciano;h\nJuan;juan@example.com;Precursor, auxiliar;h")
+            ->assertSessionHasNoErrors();
+        $this->assertSame(['Anciano', 'Siervo Ministerial'], $this->rolesOf('luis@example.com'));
+        $this->assertSame(['Precursor, auxiliar'], $this->rolesOf('juan@example.com'));
+
+        $this->import("name;email;role;sex\nEva;eva@example.com;Anciano, Rey;f")->assertSessionHasErrors('rows');
+        $this->assertDatabaseMissing('users', ['email' => 'eva@example.com']);
+    }
+
+    private function rolesOf(string $email): array
+    {
+        return User::where('email', $email)->sole()->roles->pluck('name')->all();
     }
 
     #[Test]

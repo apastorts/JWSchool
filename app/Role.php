@@ -20,7 +20,7 @@ class Role extends Model
 
     public function users()
     {
-        return $this->hasMany(User::class);
+        return $this->belongsToMany(User::class);
     }
 
     /** "Precursór  Regular" and "precursor regular" are the same role. */
@@ -34,22 +34,25 @@ class Role extends Model
         return self::orderBy('id')->get()->first(fn ($role) => self::plain($role->name) === self::plain($name));
     }
 
-    /** Rules for the role of a publisher, chosen or new. */
+    /** Rules for the roles of a publisher, chosen or new. */
     public static function rules(): array
     {
         return [
-            'role' => ['required', Rule::in([...self::pluck('id'), self::NEW])],
-            'new_role' => ['exclude_unless:role,'.self::NEW, 'required', 'string', 'max:255'],
+            'roles' => ['required', 'array'],
+            'roles.*' => [Rule::in([...self::pluck('id'), self::NEW])],
+            'new_role' => [Rule::excludeIf(! in_array(self::NEW, (array) request('roles'), true)), 'required', 'string', 'max:255'],
         ];
     }
 
-    /** The id of the role that a validated publisher form asks for. */
-    public static function idFrom(array $data): int
+    /** The ids of the roles that a validated publisher form asks for. */
+    public static function idsFrom(array $data): array
     {
-        if ($data['role'] !== self::NEW) {
-            return (int) $data['role'];
+        $ids = array_map('intval', array_diff($data['roles'], [self::NEW]));
+
+        if (in_array(self::NEW, $data['roles'], true)) {
+            $ids[] = (self::named($data['new_role']) ?? self::create(['name' => $data['new_role']]))->id;
         }
 
-        return (self::named($data['new_role']) ?? self::create(['name' => $data['new_role']]))->id;
+        return array_values(array_unique($ids));
     }
 }

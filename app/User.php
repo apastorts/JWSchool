@@ -35,8 +35,9 @@ class User extends Authenticatable implements OAuthenticatable
       return $this->hasMany(Talk::class);
     }
 
-    public function role(){
-      return $this->belongsTo(Role::class);
+    public function roles()
+    {
+      return $this->belongsToMany(Role::class)->orderBy('roles.id');
     }
 
     public function congregation()

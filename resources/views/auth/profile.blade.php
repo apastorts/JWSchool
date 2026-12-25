@@ -22,7 +22,7 @@
                 <a href="{{ route('user.edit', $user) }}">
                     <canvas class="band swatch" data-cloth="prayer" data-people="{{ $user->id }}" aria-hidden="true"></canvas>
                     <span><strong>{{ $user->name }}</strong><br><small>{{ $user->email }}</small></span>
-                    <span class="end">{{ optional($user->role)->name }}</span>
+                    <span class="end">{{ $user->roles->implode('name', ', ') }}</span>
                 </a>
             </li>
         @endforeach

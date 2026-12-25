@@ -1,12 +1,17 @@
 @csrf
 <x-field name="name" :label="__('ui.form.name')" :value="$user->name ?? null" autocomplete="off" required autofocus />
 <x-field name="email" type="email" :label="__('ui.form.email')" :value="$user->email ?? null" :hint="__('ui.form.email_hint')" autocomplete="off" required />
-<x-field name="role" type="select" :label="__('ui.form.role')">
+@php($chosen = old('_token') ? (array) old('roles') : (isset($user) ? $user->roles->modelKeys() : []))
+<fieldset class="field" @error('roles') aria-describedby="roles-help" @enderror>
+    <legend>{{ __('ui.form.roles') }}</legend>
     @foreach($roles as $role)
-        <option value="{{ $role->id }}" @selected(old('role', $user->role_id ?? null) == $role->id)>{{ $role->name }}</option>
+        <label class="check"><input type="checkbox" name="roles[]" value="{{ $role->id }}" @checked(in_array($role->id, $chosen))>{{ $role->name }}</label>
     @endforeach
-    <option value="{{ App\Role::NEW }}" @selected(old('role') == App\Role::NEW)>{{ __('ui.role.other') }}</option>
-</x-field>
+    <label class="check"><input type="checkbox" name="roles[]" value="{{ App\Role::NEW }}" @checked(in_array(App\Role::NEW, $chosen))>{{ __('ui.role.other') }}</label>
+    @if($errors->has('roles') || $errors->has('roles.*'))
+        <small class="error" id="roles-help">{{ $errors->first('roles') ?: $errors->first('roles.*') }}</small>
+    @endif
+</fieldset>
 <div class="new-role"><x-field name="new_role" :label="__('ui.role.new')" autocomplete="off" maxlength="255" /></div>
 <x-field name="sex" type="select" :label="__('ui.form.sex')">
     @foreach(['male', 'female'] as $sex)

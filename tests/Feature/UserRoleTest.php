@@ -11,14 +11,16 @@ class UserRoleTest extends TestCase
     use RefreshDatabase;
 
     /**
-     * A User has a Role
+     * A User can have several Roles
      *
      * @return void
      */
-    public function test_a_user_has_a_role()
+    public function test_a_user_has_several_roles()
     {
-        $user = \App\User::factory()->create();
+        $roles = \App\Role::factory()->count(2)->create();
+        $user = \App\User::factory()->hasAttached($roles)->create();
 
-        $this->assertNotNull($user->role);
+        $this->assertEquals($roles->modelKeys(), $user->roles->modelKeys());
+        $this->assertCount(1, \App\User::factory()->create()->roles);
     }
 }

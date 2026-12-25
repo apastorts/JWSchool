@@ -25,6 +25,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/weeks/pdf', [WeekController::class, 'pdf'])->name('weeks.pdf');
 
     Route::redirect('/meeting/new', '/');
+    Route::post('/meeting/save', [MeetingController::class, 'store'])->name('meeting.save');
     Route::get('/meeting/show/{meeting}', [MeetingController::class, 'show']);
     Route::get('/meeting/pdf/{meeting}', [MeetingController::class, 'toPDF'])->name('meeting.pdf');
     Route::post('/meeting/send/{meeting}', SendMailController::class)->name('meeting.send');
@@ -34,7 +35,7 @@ Route::middleware('auth')->group(function () {
         return view('auth.register', ['roles' => Role::all()]);
     })->name('user.create');
     Route::get('/profile', function () {
-        return view('auth.profile', ['users' => User::with('role')->orderBy('name')->paginate(20)]);
+        return view('auth.profile', ['users' => User::with('roles')->orderBy('name')->paginate(20)]);
     })->name('people');
     Route::get('/profile/import', [ImportPublishersController::class, 'show'])->name('people.import');
     Route::post('/profile/import', [ImportPublishersController::class, 'store']);

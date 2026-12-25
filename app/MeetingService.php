@@ -20,6 +20,9 @@ class MeetingService
 
     const ROLES = ['open', 'close'];
 
+    /** Every part of these sections is only for men, helpers included. */
+    const MEN_ONLY = ['treasures', 'christianLiving'];
+
     public static function monday($date = null)
     {
         return ($date ? carbon($date) : now())->startOfWeek(Carbon::MONDAY)->startOfDay();
@@ -95,15 +98,59 @@ class MeetingService
             }
         }
 
-        return User::with('role')->orderBy('name')->get()->map(function ($user) use ($last) {
+        return User::with('roles')->orderBy('name')->get()->map(function ($user) use ($last) {
             return [
                 'id' => $user->id,
                 'name' => $user->name,
                 'email' => $user->email,
-                'role' => optional($user->role)->name,
+                'role' => $user->roles->implode('name', ', '),
+                'role_ids' => $user->roles->modelKeys(),
+                'sex' => strtolower((string) $user->sex),
                 'last' => $last[$user->id] ?? null,
             ];
         });
+    }
+
+    /**
+     * The people assigned to a part they cannot do, as sentences to show.
+     * The planner does not offer them, but it is the server that decides.
+     *
+     * @param  iterable<Talk>  $talks
+     * @param  array<string, int|null>  $prayers  open and close, only for men too
+     */
+    public static function problems(iterable $talks, array $prayers): array
+    {
+        $talks = collect($prayers)->only(self::ROLES)->filter()->map(fn ($id, $role) => (new Talk())->forceFill([
+            'title' => __('ui.roles.'.$role), 'user_id' => $id, 'only_sex' => 'male',
+        ]))->values()->concat($talks);
+        $people = User::with('roles')->findMany($talks->flatMap(fn ($talk) => [$talk->user_id, $talk->partner_id])->filter()->unique())->keyBy('id');
+        $roles = Role::pluck('name', 'id');
+        $problems = [];
+
+        foreach ($talks as $talk) {
+            $sex = in_array($talk->type, self::MEN_ONLY) ? 'male' : $talk->only_sex;
+
+            foreach (array_filter([$talk->user_id, $talk->partner_id]) as $id) {
+                $person = $people[$id];
+                $rules = [];
+
+                if ($sex && strtolower((string) $person->sex) !== $sex) {
+                    $rules[] = __('ui.planner.only_'.$sex);
+                }
+                if ($talk->only_role_id && ! $person->roles->contains($talk->only_role_id)) {
+                    $rules[] = __('ui.planner.only_role', ['role' => $roles[$talk->only_role_id] ?? '?']);
+                }
+                if ($rules) {
+                    $problems[] = __('ui.planner.not_allowed', [
+                        'name' => $person->name,
+                        'part' => trim(preg_replace('/\(\d+\s*min.*$/s', '', (string) $talk->title)) ?: __('ui.planner.untitled'),
+                        'rule' => implode(', ', $rules),
+                    ]);
+                }
+            }
+        }
+
+        return $problems;
     }
 
     private static function fromMeeting(Meeting $meeting)
@@ -119,6 +166,8 @@ class MeetingService
                 'title' => $talk->title,
                 'user' => $talk->user_id,
                 'partner' => $talk->partner_id,
+                'only_role' => $talk->only_role_id,
+                'only_sex' => $talk->only_sex,
             ];
         }
 
@@ -132,7 +181,7 @@ class MeetingService
         foreach (json_decode($schedule->metadata, true) as $section => $parts) {
             foreach ($parts as $key => $part) {
                 if ($key !== 'title') {
-                    $week['talks'][self::TYPES[$section]][] = ['title' => $part[1], 'user' => null, 'partner' => null];
+                    $week['talks'][self::TYPES[$section]][] = ['title' => $part[1], 'user' => null, 'partner' => null, 'only_role' => null, 'only_sex' => null];
                 }
             }
         }

@@ -10,7 +10,6 @@ use App\Talk;
 use App\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Notification;
-use Laravel\Passport\Passport;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
@@ -39,11 +38,11 @@ class PlanningTest extends TestCase
         $this->assertEquals('2. Two', $draft['talks']['ministry'][0]['title']);
         $this->assertEquals(0, Meeting::count(), 'Looking at a week must not save it.');
 
-        $user = User::factory()->create();
-        Passport::actingAs($user);
+        $user = User::factory()->create(['sex' => 'male']);
+        $this->actingAs($user);
         $data = ['meetingDate' => '2026-11-02', 'open' => ['id' => $user->id], 'talks' => ['ministry' => [['title' => '2. Two']]]];
-        $this->postJson('/api/meeting/create', $data)->assertSuccessful();
-        $this->postJson('/api/meeting/create', $data)->assertSuccessful();
+        $this->postJson('/meeting/save', $data)->assertSuccessful();
+        $this->postJson('/meeting/save', $data)->assertSuccessful();
         $this->assertEquals(1, Meeting::count(), 'A week has one meeting.');
         $this->assertEquals(1, Talk::count());
 
@@ -98,9 +97,9 @@ class PlanningTest extends TestCase
     public function sending_and_deleting_need_more_than_a_link()
     {
         Notification::fake();
-        $user = User::factory()->create();
+        $user = User::factory()->create(['sex' => 'female']);
         $meeting = Meeting::factory()->create(['date' => '2026-11-02', 'user_id' => $user->id]);
-        Talk::factory()->create(['user_id' => $user->id, 'meeting_id' => $meeting->id]);
+        Talk::factory()->create(['type' => 'ministry', 'user_id' => $user->id, 'meeting_id' => $meeting->id]);
         $this->post("/meeting/send/{$meeting->id}")->assertRedirect('/login');
 
         $this->actingAs($user);

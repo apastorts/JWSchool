@@ -5,7 +5,6 @@ namespace Tests\Feature;
 use App\Meeting;
 use App\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Laravel\Passport\Passport;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
@@ -16,10 +15,10 @@ class CreateMeetingTest extends TestCase
     #[Test]
     public function it_creates_a_meeting_if_all_fields_are_correct()
     {
-        $user = User::factory()->create();
-        Passport::actingAs($user);
+        $user = User::factory()->create(['sex' => 'male']);
+        $this->actingAs($user);
 
-        $this->postJson('/api/meeting/create', [
+        $this->postJson('/meeting/save', [
             'meetingDate' => '2026-11-04T10:00:00.000Z',
             'open' => ['id' => $user->id],
             'talks' => [

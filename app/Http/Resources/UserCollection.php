@@ -17,10 +17,7 @@ class UserCollection extends JsonResource
       return [
           'id' => $this->id,
           'name' => $this->name,
-          'role' => [
-            'id' => $this->role->id,
-            'name' => $this->role->name
-          ]
+          'roles' => $this->roles->map->only(['id', 'name'])
       ];
     }
 }

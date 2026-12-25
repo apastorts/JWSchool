@@ -58,7 +58,7 @@ class RegisterController extends Controller
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
             'password' => ['confirmed'],
-            'sex' => 'required'
+            'sex' => 'required|in:male,female'
         ]);
     }
 
@@ -76,10 +76,10 @@ class RegisterController extends Controller
         if($data['password']){
           $user->password = Hash::make($data['password']);
         }
-        $user->role_id = Role::idFrom($data);
         $user->sex = $data['sex'];
         $user->congregation_id = auth()->user()->congregation_id;
         $user->save();
+        $user->roles()->attach(Role::idsFrom($data));
 
         return auth()->user();
     }

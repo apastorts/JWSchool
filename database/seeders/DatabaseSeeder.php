@@ -31,9 +31,8 @@ class DatabaseSeeder extends Seeder
           'name' => 'Publicador'
         ]);
 
-        User::factory()->create([
+        User::factory()->hasAttached(Role::find(2))->create([
           'name' => 'Test User',
-          'role_id' => 2,
           'email' => 'test@example.com',
           'password' => bcrypt('password'),
           'sex' => 'male'

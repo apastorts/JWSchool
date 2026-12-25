@@ -17,7 +17,7 @@ class PublisherFile
     const COLUMNS = [
         'name' => ['name', 'full name', 'nombre', 'nombre completo'],
         'email' => ['email', 'e-mail', 'mail', 'correo', 'correo electronico'],
-        'role' => ['role', 'privilegio', 'rol'],
+        'role' => ['role', 'roles', 'privilegio', 'privilegios', 'rol'],
         'sex' => ['sex', 'gender', 'sexo', 'genero'],
     ];
 
@@ -72,9 +72,15 @@ class PublisherFile
             }
             $seen[$email] = true;
 
-            $role = $roles->get(Role::plain($person['role']));
-            if (! $role && $person['role'] !== '') {
-                $wrong[] = __('ui.import.role', ['role' => $person['role']]);
+            // One role, or several separated by commas. A name may have a comma of its own.
+            $names = $roles->has(Role::plain($person['role'])) ? [$person['role']] : preg_split('~[,;/]~', $person['role']);
+            $ids = [];
+            foreach (array_filter(array_map('trim', $names), 'strlen') as $name) {
+                if ($role = $roles->get(Role::plain($name))) {
+                    $ids[$role] = $role;
+                } else {
+                    $wrong[] = __('ui.import.role', ['role' => $name]);
+                }
             }
 
             $sex = self::match(self::SEXES, $person['sex']);
@@ -86,7 +92,7 @@ class PublisherFile
                 // Numbered as in the spreadsheet, where the titles are row 1.
                 $errors[] = __('ui.import.row', ['row' => $index + 2]).' '.implode(' ', $wrong);
             }
-            $people[] = ['name' => $person['name'], 'email' => $person['email'], 'role_id' => $role, 'sex' => $sex];
+            $people[] = ['name' => $person['name'], 'email' => $person['email'], 'roles' => array_values($ids), 'sex' => $sex];
         }
 
         if ($errors) {

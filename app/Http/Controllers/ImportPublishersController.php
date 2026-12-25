@@ -6,6 +6,7 @@ use App\PublisherFile;
 use App\Role;
 use App\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
 
 class ImportPublishersController extends Controller
@@ -39,7 +40,8 @@ class ImportPublishersController extends Controller
 
         DB::transaction(function () use ($people, $request) {
             foreach ($people as $person) {
-                User::forceCreate($person + ['congregation_id' => $request->user()->congregation_id]);
+                User::forceCreate(Arr::except($person, 'roles') + ['congregation_id' => $request->user()->congregation_id])
+                    ->roles()->attach($person['roles']);
             }
         });
 

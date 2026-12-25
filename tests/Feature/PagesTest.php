@@ -21,7 +21,7 @@ class PagesTest extends TestCase
         $this->get('/')->assertRedirect('/login');
         $this->get('/login')->assertOk();
         $this->get('/password/reset')->assertOk();
-        $this->getJson('/api/users')->assertUnauthorized();
+        $this->postJson('/meeting/save')->assertUnauthorized();
     }
 
     #[Test]
@@ -43,7 +43,7 @@ class PagesTest extends TestCase
 
         $this->actingAs($user);
 
-        $pages = ['/', '/week/2030-01-07', '/weeks', '/user/create', '/profile', '/profile/import', '/roles', "/roles/{$user->role_id}",
+        $pages = ['/', '/week/2030-01-07', '/weeks', '/user/create', '/profile', '/profile/import', '/roles', "/roles/{$user->roles[0]->id}",
             '/profile?page=2', "/profile/{$user->id}", "/congregation/{$user->id}"];
 
         foreach ($pages as $page) {
@@ -61,7 +61,7 @@ class PagesTest extends TestCase
     public function a_publisher_can_be_added_and_edited()
     {
         $user = User::factory()->create();
-        $data = ['name' => 'Ana', 'email' => 'ana@example.com', 'role' => $user->role_id, 'sex' => 'female', 'password' => ''];
+        $data = ['name' => 'Ana', 'email' => 'ana@example.com', 'roles' => [$user->roles[0]->id], 'sex' => 'female', 'password' => ''];
 
         $this->actingAs($user)->post('/register', $data)->assertRedirect('/profile');
         $ana = User::where('email', 'ana@example.com')->firstOrFail();
@@ -144,7 +144,7 @@ class PagesTest extends TestCase
     public function screens_pdf_and_emails_follow_the_chosen_language()
     {
         Notification::fake();
-        $user = User::factory()->create();
+        $user = User::factory()->create(['sex' => 'male']);
         $meeting = $this->meeting($user);
         $this->actingAs($user);
 

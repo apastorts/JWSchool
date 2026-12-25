@@ -369,6 +369,9 @@ button:disabled {
     color: var(--soft);
     margin-top: 4px;
 }
+.title-text .fill {
+    margin-top: 10px;
+}
 .actions {
     display: flex;
     gap: 8px;
@@ -493,6 +496,41 @@ button:disabled {
 }
 .editing label {
     font-size: 0.9375rem;
+}
+.editing fieldset {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 4px 0;
+    padding: 0;
+    border: 0;
+}
+.editing legend {
+    margin-bottom: 8px;
+    font-size: 0.9375rem;
+    font-weight: 700;
+}
+.editing select {
+    flex: 1 1 180px;
+    width: auto;
+}
+.heading h2 small {
+    margin-left: 6px;
+    color: var(--soft);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+.part .only {
+    color: var(--ink);
+    font-weight: 700;
+}
+.slots .problem {
+    max-width: 320px;
+    color: var(--cochineal);
+    font-weight: 600;
+    overflow-wrap: anywhere;
 }
 .editing textarea {
     font-weight: 500;
@@ -651,6 +689,21 @@ dialog[open]::backdrop {
 .picker header .icon {
     margin-right: -10px;
 }
+.picker .for strong {
+    color: var(--ink);
+    white-space: nowrap;
+}
+.narrow-down {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+}
+.narrow-down select {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 8px 10px;
+    font-size: 1rem;
+}
 .picker .for {
     margin-bottom: 12px;
     color: var(--soft);
@@ -779,10 +832,16 @@ dialog[open]::backdrop {
 .notice .wrong {
     background: var(--cochineal-deep);
 }
-.notice .icon {
+.notice .icon,
+.notice .undo {
     color: #fff;
 }
-.notice .icon:hover {
+.notice .undo {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+.notice .icon:hover,
+.notice .undo:hover {
     background: rgb(255 255 255 / 0.15);
 }
 .notice-enter-active,
@@ -846,6 +905,19 @@ input[type='checkbox'] {
 }
 .field label {
     font-weight: 700;
+}
+fieldset.field {
+    gap: 0;
+    padding: 0;
+    border: 0;
+}
+.field legend {
+    padding: 0;
+    font-weight: 700;
+}
+.field .check {
+    margin: 0;
+    font-weight: 400;
 }
 .field [aria-invalid='true'] {
     border-color: var(--cochineal);
@@ -913,7 +985,7 @@ input[type='file']::file-selector-button {
     font-weight: 700;
     cursor: pointer;
 }
-.field:not(:has(option[value='new']:checked)) + .new-role {
+.field:not(:has([value='new']:checked)) + .new-role {
     display: none;
 }
 .add-row {
@@ -1300,7 +1372,8 @@ input[type='file']::file-selector-button {
         margin-left: -14px;
         padding: 6px 0 12px;
     }
-    .choose {
+    .choose,
+    .slots .problem {
         margin-left: 14px;
     }
     .person,

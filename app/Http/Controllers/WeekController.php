@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Meeting;
 use App\MeetingService;
+use App\Role;
 use App\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
@@ -30,6 +31,8 @@ class WeekController extends Controller
                 'week' => MeetingService::week($monday),
                 'weeks' => MeetingService::overview($monday->lt($today) ? $monday : $today, 8),
                 'people' => MeetingService::people($monday),
+                'roles' => Role::orderBy('name')->get(['id', 'name']),
+                'men_only' => MeetingService::MEN_ONLY,
             ],
         ]);
     }
