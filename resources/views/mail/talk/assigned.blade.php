@@ -1,30 +1,29 @@
+@php
+    $helper = $talk->type == 'ministry' ? 'partner' : 'reader';
+@endphp
 @component('mail::message')
-# Tiene una asignación
+# {{ __('ui.mail.subject') }}
 
-En la reunion del {{ $meeting->englishDayOfWeek.' '.$meeting->day.' '.$meeting->englishMonth }} para el Grupo de habla Hispana de Woden
+{{ __('ui.mail.intro', ['date' => $meeting->locale(app()->getLocale())->isoFormat('LL')]) }}
 
-Se le ha solicitado realizar la siguiente asignación:
+{{ __('ui.mail.asked') }}
 
-@if($recipient->id == $talk->user->id)
+@if($talk->user && $recipient->id == $talk->user->id)
 - **{{ $talk->title }}**
-  @if($talk->partner && $talk->type == 'ministry')
-- Su acompañante es **{{ $talk->partner->name }}**.
-  @endif
-  @if($talk->partner && $talk->type != 'ministry')
-- Su lector es **{{ $talk->partner->name }}**.
-  @endif
+@if($talk->partner)
+- {{ __('ui.mail.'.$helper, ['name' => $talk->partner->name]) }}
+@endif
+@endif
+@if($talk->partner && $recipient->id == $talk->partner->id)
+@if($talk->user)
+- {{ __('ui.mail.as_'.$helper, ['name' => $talk->user->name, 'title' => $talk->title]) }}
+@else
+- {{ __('ui.mail.as_'.$helper.'_alone', ['title' => $talk->title]) }}
+@endif
 @endif
 
-@if($talk->partner && $recipient->id == $talk->partner->id && $talk->type == 'ministry')
-- Acompañante de **{{ $talk->user->name }}** en la asignación **{{ $talk->title }}**
-@endif
+> {{ __('ui.mail.important') }}
 
-@if($talk->partner && $recipient->id == $talk->partner->id && $talk->type != 'ministry')
-- Lector en la asignación **{{ $talk->title }}** con **{{ $talk->user->name }}**
-@endif
-
-> **Importante:** Si no puede realizar la asignación, por favor, contacte Hugo Ripoll o Abel Pastor.
-
-Gracias,<br>
+{{ __('ui.mail.thanks') }}<br>
 {{ config('app.name') }}
 @endcomponent

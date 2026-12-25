@@ -6,6 +6,7 @@ use App\User;
 use App\Congregation;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class UserController extends Controller
 {
@@ -25,13 +26,13 @@ class UserController extends Controller
      * @param  array  $data
      * @return \App\User
      */
-    protected function update(User $user, Request $request)
+    public function update(User $user, Request $request)
     {
-        $email = $user->email == request('email') ? [] : ['email' => ['required','string', 'email', 'max:255', 'unique:users']];
+        $email = ['required', 'string', 'email', 'max:255', Rule::unique('users')->ignore($user)];
 
         $request->validate([
             'name' => ['required', 'string', 'max:255'],
-            $email,
+            'email' => $email,
             'password' => ['confirmed'],
             'role' => 'required',
             'sex' => 'required'
@@ -46,10 +47,10 @@ class UserController extends Controller
         $user->sex = request('sex');
         $user->save();
 
-        return redirect('/profile');
+        return redirect('/profile')->with('status', __('ui.people.saved'));
     }
 
-    protected function congregation(Congregation $cong, Request $request)
+    public function congregation(Congregation $cong, Request $request)
     {
         $request->validate([
             'name' => ['required', 'string', 'max:255']
@@ -58,6 +59,6 @@ class UserController extends Controller
         $cong->name = request('name');
         $cong->save();
 
-        return redirect('/profile');
+        return redirect('/profile')->with('status', __('ui.people.saved'));
     }
 }

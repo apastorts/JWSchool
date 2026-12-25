@@ -12,6 +12,12 @@ class TalkAssignment extends Notification
 {
     use Queueable;
 
+    private $talk;
+
+    private $meeting;
+
+    private $recipient;
+
     /**
      * Create a new notification instance.
      *
@@ -43,7 +49,7 @@ class TalkAssignment extends Notification
      */
     public function toMail($notifiable)
     {
-        return (new MailMessage)->markdown('mail.talk.assigned', [ 'talk' => $this->talk, 'meeting' => $this->meeting, 'recipient' => $this->recipient]);
+        return (new MailMessage)->subject(__('ui.mail.subject'))->markdown('mail.talk.assigned', [ 'talk' => $this->talk, 'meeting' => $this->meeting, 'recipient' => $this->recipient]);
     }
 
     /**

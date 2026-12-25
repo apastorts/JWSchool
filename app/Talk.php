@@ -2,10 +2,13 @@
 
 namespace App;
 
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class Talk extends Model
 {
+    use HasFactory;
+
     protected $table = 'talks';
 
     public function user(){

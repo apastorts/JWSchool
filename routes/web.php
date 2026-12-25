@@ -1,43 +1,45 @@
 <?php
+
+use App\Http\Controllers\MeetingController;
+use App\Http\Controllers\SendMailController;
+use App\Http\Controllers\UserController;
+use App\Http\Controllers\WeekController;
+use App\Http\Middleware\SetLocale;
 use App\Role;
 use App\User;
-/*
-|--------------------------------------------------------------------------
-| Web Routes
-|--------------------------------------------------------------------------
-|
-| Here is where you can register web routes for your application. These
-| routes are loaded by the RouteServiceProvider within a group which
-| contains the "web" middleware group. Now create something great!
-|
-*/
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Route;
 
 Auth::routes();
 
-Route::get('/', 'HomeController@index')->name('home');
-Route::get('/meeting/new', 'HomeController@new');
-Route::get('/meeting/show/{meeting}', 'MeetingController@show');
+Route::post('/language/{locale}', function ($locale) {
+    return back()->withCookie(cookie()->forever('locale', $locale));
+})->whereIn('locale', SetLocale::LANGUAGES)->name('language');
 
-Route::post('/schedule/{date}', 'HomeController@find');
+Route::middleware('auth')->group(function () {
+    Route::get('/', [WeekController::class, 'show'])->name('home');
+    Route::get('/week/{date}', [WeekController::class, 'show'])->where('date', '\d{4}-\d{2}-\d{2}')->name('week');
+    Route::get('/weeks', [WeekController::class, 'index'])->name('weeks');
+    Route::get('/weeks/pdf', [WeekController::class, 'pdf'])->name('weeks.pdf');
 
-Route::middleware('auth')->get('/meeting/delete/{meeting}', 'MeetingController@delete');
-Route::middleware('auth')->get('/meeting/pdf/{meeting}', 'MeetingController@toPDF');
-Route::middleware('auth')->get('/meeting/send/{meeting}', 'SendMailController');
-Route::middleware('auth')->get('/user/create', function(){
-  $roles = Role::all();
-  return view('auth.register', compact('roles'));
-});
-Route::middleware('auth')->get('/profile', function(){
-  $users = User::with(['role'])->orderBy('name')->paginate(10);
-  return view('auth.profile', compact('users'));
-});
+    Route::redirect('/meeting/new', '/');
+    Route::get('/meeting/show/{meeting}', [MeetingController::class, 'show']);
+    Route::get('/meeting/pdf/{meeting}', [MeetingController::class, 'toPDF'])->name('meeting.pdf');
+    Route::post('/meeting/send/{meeting}', SendMailController::class)->name('meeting.send');
+    Route::delete('/meeting/delete/{meeting}', [MeetingController::class, 'delete'])->name('meeting.delete');
 
-Route::middleware('auth')->get('/profile/{user}', function(User $user){
-    $roles = Role::all();
-    return view('auth.user', compact('user', 'roles'));
+    Route::get('/user/create', function () {
+        return view('auth.register', ['roles' => Role::all()]);
+    })->name('user.create');
+    Route::get('/profile', function () {
+        return view('auth.profile', ['users' => User::with('role')->orderBy('name')->paginate(20)]);
+    })->name('people');
+    Route::get('/profile/{user}', function (User $user) {
+        return view('auth.user', ['user' => $user, 'roles' => Role::all()]);
+    })->name('user.edit');
+    Route::post('/profile/update/{user}', [UserController::class, 'update'])->name('user.update');
+    Route::get('/congregation/{user}', function (User $user) {
+        return view('auth.congregation', compact('user'));
+    })->name('congregation.edit');
+    Route::post('/congregation/update/{cong}', [UserController::class, 'congregation'])->name('congregation.update');
 });
-Route::middleware('auth')->post('/profile/update/{user}', 'UserController@update');
-Route::middleware('auth')->get('/congregation/{user}', function(User $user){
-    return view('auth.congregation', compact('user'));
-});
-Route::middleware('auth')->post('/congregation/update/{cong}', 'UserController@congregation');

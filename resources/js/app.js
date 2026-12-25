@@ -1,36 +1,47 @@
+import { createApp } from 'vue';
+import Planner from './Planner.vue';
+import { hangCloths } from './weave';
 
-/**
- * First we will load all of this project's JavaScript dependencies which
- * includes Vue and other libraries. It is a great starting point when
- * building robust, powerful web applications using Vue and Laravel.
- */
+const read = (id) => JSON.parse(document.getElementById(id).textContent);
 
-require('./bootstrap');
+if (document.getElementById('planner')) {
+    createApp(Planner, { data: read('planner-data'), text: read('planner-text') }).mount('#planner');
+}
 
-window.Vue = require('vue');
+hangCloths();
 
+// Pop-up messages leave on their own, but not while someone is reading them.
+document.querySelectorAll('[data-notice]').forEach((notice) => {
+    let timer;
+    const close = () => {
+        notice.classList.add('gone');
+        setTimeout(() => notice.remove(), 200);
+    };
+    const wait = () => (timer = setTimeout(close, 6000));
+    const stay = () => clearTimeout(timer);
+    notice.querySelector('button').addEventListener('click', close);
+    ['pointerenter', 'focusin'].forEach((event) => notice.addEventListener(event, stay));
+    ['pointerleave', 'focusout'].forEach((event) => notice.addEventListener(event, () => (stay(), wait())));
+    wait();
+});
 
-/**
- * The following block of code may be used to automatically register your
- * Vue components. It will recursively scan this directory for the Vue
- * components and automatically register them with their "basename".
- *
- * Eg. ./components/ExampleComponent.vue -> <example-component></example-component>
- */
+document.querySelectorAll('input[data-go-week]').forEach((input) => {
+    // On a phone only an icon shows, so a tap anywhere on it opens the calendar.
+    input.addEventListener('click', () => input.showPicker?.());
+    input.addEventListener('change', () => {
+        if (input.value) window.location.href = `/week/${input.value}`;
+    });
+});
 
-Vue.component('main-form', require('./components/MainForm.vue'));
-Vue.component('select-user', require('./components/SelectUser.vue'));
-Vue.component('search-bar', require('./components/SearchBar.vue'));
+// Keeps the open week in sight when the list of weeks scrolls sideways.
+document.querySelector('.weeks [aria-current]')?.scrollIntoView({ block: 'nearest', inline: 'center' });
 
-// const files = require.context('./', true, /\.vue$/i)
-// files.keys().map(key => Vue.component(key.split('/').pop().split('.')[0], files(key)))
-
-/**
- * Next, we will create a fresh Vue application instance and attach it to
- * the page. Then, you may begin adding components to this application
- * or customize the JavaScript scaffolding to fit your unique needs.
- */
-
-const app = new Vue({
-    el: '#app'
+// A second click must not send a form twice.
+document.querySelectorAll('form').forEach((form) => {
+    form.addEventListener('submit', () => {
+        requestAnimationFrame(() => form.querySelectorAll('button[type=submit]').forEach((b) => (b.disabled = true)));
+    });
+});
+window.addEventListener('pageshow', (event) => {
+    if (event.persisted) document.querySelectorAll('button[type=submit]').forEach((b) => (b.disabled = false));
 });

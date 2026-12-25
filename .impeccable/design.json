@@ -1,0 +1,560 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-25T04:28:44.335Z",
+  "title": "Design System: JWSchool",
+  "extensions": {
+    "colorMeta": {
+      "cochineal": {
+        "role": "primary",
+        "displayName": "Cochineal",
+        "canonical": "#b3124f",
+        "tonalRamp": [
+          "#1e0007",
+          "#4c021d",
+          "#820136",
+          "#b71952",
+          "#e24974",
+          "#fe809c",
+          "#ffbcc8",
+          "#ffe8eb"
+        ]
+      },
+      "cochineal-deep": {
+        "role": "primary",
+        "displayName": "Deep Cochineal",
+        "canonical": "#8d0c3d",
+        "tonalRamp": [
+          "#1e0007",
+          "#4d001d",
+          "#820436",
+          "#ac3256",
+          "#d65878",
+          "#f5879f",
+          "#febdc8",
+          "#ffe8eb"
+        ]
+      },
+      "indigo": {
+        "role": "primary",
+        "displayName": "Indigo",
+        "canonical": "#23306f",
+        "tonalRamp": [
+          "#040822",
+          "#172151",
+          "#303f7f",
+          "#4f61a5",
+          "#7085cc",
+          "#97abea",
+          "#c3d0f6",
+          "#e9eefe"
+        ]
+      },
+      "indigo-deep": {
+        "role": "primary",
+        "displayName": "Deep Indigo",
+        "canonical": "#182253",
+        "tonalRamp": [
+          "#05091e",
+          "#1a2349",
+          "#334175",
+          "#53639a",
+          "#7586c0",
+          "#9cacdf",
+          "#c6d0ef",
+          "#eaeefb"
+        ]
+      },
+      "marigold": {
+        "role": "secondary",
+        "displayName": "Marigold",
+        "canonical": "#f2a900",
+        "tonalRamp": [
+          "#120900",
+          "#352201",
+          "#5c3f05",
+          "#875d05",
+          "#b37d0e",
+          "#dea134",
+          "#efcb94",
+          "#fbecd7"
+        ]
+      },
+      "green": {
+        "role": "tertiary",
+        "displayName": "Loom Green",
+        "canonical": "#12805f",
+        "tonalRamp": [
+          "#000f08",
+          "#022f20",
+          "#03523b",
+          "#0f7859",
+          "#3c9d7b",
+          "#73c0a1",
+          "#b1ddc9",
+          "#e2f3eb"
+        ]
+      },
+      "ministry-ink": {
+        "role": "secondary",
+        "displayName": "Ministry Ink",
+        "canonical": "#7d5200",
+        "tonalRamp": [
+          "#130900",
+          "#362201",
+          "#5f3d01",
+          "#885c13",
+          "#ad7f3d",
+          "#cea670",
+          "#e5cdad",
+          "#f7ede0"
+        ]
+      },
+      "living-ink": {
+        "role": "tertiary",
+        "displayName": "Living Ink",
+        "canonical": "#0c6a4e",
+        "tonalRamp": [
+          "#000f08",
+          "#002f20",
+          "#04523b",
+          "#21775a",
+          "#4a9b7c",
+          "#7cbea3",
+          "#b5dbca",
+          "#e4f3ec"
+        ]
+      },
+      "ground": {
+        "role": "neutral",
+        "displayName": "Ground",
+        "canonical": "#f6f8fc",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#252629",
+          "#434548",
+          "#646669",
+          "#87898d",
+          "#acaeb1",
+          "#d0d1d3",
+          "#eeeeef"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#262626",
+          "#454545",
+          "#666666",
+          "#898989",
+          "#aeaeae",
+          "#d1d1d1",
+          "#eeeeee"
+        ]
+      },
+      "warp": {
+        "role": "neutral",
+        "displayName": "Warp",
+        "canonical": "#dbe2ee",
+        "tonalRamp": [
+          "#090b0f",
+          "#23272e",
+          "#40454f",
+          "#606671",
+          "#838994",
+          "#a9aeb8",
+          "#ced1d7",
+          "#edeef1"
+        ]
+      },
+      "thread": {
+        "role": "neutral",
+        "displayName": "Thread",
+        "canonical": "#8e9cba",
+        "tonalRamp": [
+          "#070b15",
+          "#1e2639",
+          "#39455f",
+          "#596682",
+          "#7b89a6",
+          "#a2aec8",
+          "#cad1e1",
+          "#ebeef5"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Line",
+        "canonical": "#d3dbea",
+        "tonalRamp": [
+          "#090b10",
+          "#22272f",
+          "#3f4551",
+          "#5f6673",
+          "#828997",
+          "#a8aeba",
+          "#cdd1d9",
+          "#edeef1"
+        ]
+      },
+      "field-border": {
+        "role": "neutral",
+        "displayName": "Field Border",
+        "canonical": "#7f8cb0",
+        "tonalRamp": [
+          "#070a17",
+          "#1d253d",
+          "#394463",
+          "#596587",
+          "#7b88ac",
+          "#a2adcd",
+          "#c9d1e4",
+          "#ebeef6"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#1b2453",
+        "tonalRamp": [
+          "#06091d",
+          "#1b2348",
+          "#354173",
+          "#546397",
+          "#7686be",
+          "#9dacdd",
+          "#c7d0ee",
+          "#eaeefa"
+        ]
+      },
+      "soft": {
+        "role": "neutral",
+        "displayName": "Soft",
+        "canonical": "#4f5c8c",
+        "tonalRamp": [
+          "#06091c",
+          "#1c2345",
+          "#36426f",
+          "#566394",
+          "#7887ba",
+          "#9eacd9",
+          "#c7d0ec",
+          "#eaeefa"
+        ]
+      },
+      "bar-muted": {
+        "role": "neutral",
+        "displayName": "Muted on Indigo",
+        "canonical": "#c6cfee",
+        "tonalRamp": [
+          "#080a15",
+          "#202538",
+          "#3d445d",
+          "#5d6580",
+          "#8088a5",
+          "#a6adc6",
+          "#ccd0e0",
+          "#eceef5"
+        ]
+      },
+      "hover": {
+        "role": "neutral",
+        "displayName": "Quiet Hover",
+        "canonical": "#e6ebf5",
+        "tonalRamp": [
+          "#0a0b0e",
+          "#24262c",
+          "#41454d",
+          "#62666f",
+          "#858992",
+          "#aaaeb6",
+          "#ced1d6",
+          "#edeef0"
+        ]
+      },
+      "disabled": {
+        "role": "neutral",
+        "displayName": "Disabled",
+        "canonical": "#e3e8f2",
+        "tonalRamp": [
+          "#0a0b0e",
+          "#24262c",
+          "#41454d",
+          "#62666f",
+          "#858992",
+          "#aaaeb6",
+          "#ced1d6",
+          "#edeef0"
+        ]
+      },
+      "selected": {
+        "role": "secondary",
+        "displayName": "Selected Person",
+        "canonical": "#fff1cc",
+        "tonalRamp": [
+          "#0f0b01",
+          "#2e250d",
+          "#504424",
+          "#716544",
+          "#958866",
+          "#b8ad90",
+          "#d7d1bf",
+          "#f1eee7"
+        ]
+      },
+      "remove-hover": {
+        "role": "primary",
+        "displayName": "Remove Hover",
+        "canonical": "#f9e3eb",
+        "tonalRamp": [
+          "#10090c",
+          "#2f2227",
+          "#513f46",
+          "#736067",
+          "#97838a",
+          "#baa8af",
+          "#d8ced1",
+          "#f1edef"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The one h1 of a screen; on the planner, what is missing."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section names and dialog titles."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "The name of a part."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Text and fields; buttons at 700."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Minutes, references, hints and last assignment."
+      }
+    },
+    "shadows": [
+      {
+        "name": "dialog",
+        "value": "0 18px 50px -12px rgb(18 26 72 / 0.45)",
+        "purpose": "Picker and sheets."
+      },
+      {
+        "name": "notice",
+        "value": "0 10px 30px -10px rgb(18 26 72 / 0.6)",
+        "purpose": "Pop-up messages."
+      },
+      {
+        "name": "focus-ring",
+        "value": "0 0 0 2px #23306f",
+        "purpose": "Inside the 3px marigold outline."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Everything that moves in the interface."
+      },
+      {
+        "name": "weave",
+        "value": "720ms, 120ms delay",
+        "purpose": "A person is chosen; quadratic ease-out in canvas."
+      },
+      {
+        "name": "unravel",
+        "value": "288ms",
+        "purpose": "A person is taken out."
+      },
+      {
+        "name": "weave-on-open",
+        "value": "480ms, 28ms apart",
+        "purpose": "Saved weeks when the planner opens."
+      },
+      {
+        "name": "shuttle-rest",
+        "value": "400ms, 840ms delay",
+        "purpose": "The shuttle settles on an unsaved band."
+      },
+      {
+        "name": "shuttle-leave",
+        "value": "320ms ease-in",
+        "purpose": "The week was saved."
+      },
+      {
+        "name": "sheen",
+        "value": "700ms ease-in-out, 840ms delay",
+        "purpose": "Light over the finished cloth."
+      },
+      {
+        "name": "tassels",
+        "value": "600ms, 1200ms delay",
+        "purpose": "The fringe drops."
+      },
+      {
+        "name": "control",
+        "value": "160ms",
+        "purpose": "Hover colours."
+      },
+      {
+        "name": "reduced",
+        "value": "160ms opacity",
+        "purpose": "Replaces weaving under prefers-reduced-motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "phone",
+        "value": "760px"
+      },
+      {
+        "name": "medium",
+        "value": "1080px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Main Button",
+      "kind": "button",
+      "refersTo": "button-main",
+      "description": "The one filled action of a view.",
+      "html": "<button class=\"ds-main\">Guardar semana</button>",
+      "css": ".ds-main { display: inline-flex; align-items: center; justify-content: center; gap: 8px; box-sizing: border-box; min-height: 44px; padding: 9px 18px; border: 2px solid transparent; border-radius: 3px; background: none; font-family: 'Hanken Grotesk', sans-serif; font-size: 1.0625rem; font-weight: 700; line-height: 1.2; cursor: pointer; transition: background-color .16s, color .16s, border-color .16s, scale .12s; background: var(--cochineal, #b3124f); color: #fff; } .ds-main:hover:not(:disabled) { background: var(--cochineal-deep, #8d0c3d); } .ds-main:active { scale: .975; } .ds-main:focus-visible { outline: 3px solid #f2a900; outline-offset: 2px; box-shadow: 0 0 0 2px #23306f; } .ds-main:disabled { background: #e3e8f2; color: #4f5c8c; cursor: not-allowed; } @media (prefers-reduced-motion: reduce) { .ds-main { transition-property: background-color, color, border-color; } }"
+    },
+    {
+      "name": "Second Button",
+      "kind": "button",
+      "refersTo": "button-second",
+      "description": "Outlined action; also Choose person on every empty part.",
+      "html": "<button class=\"ds-second\">Elegir persona</button>",
+      "css": ".ds-second { display: inline-flex; align-items: center; justify-content: center; gap: 8px; box-sizing: border-box; min-height: 44px; padding: 9px 18px; border: 2px solid transparent; border-radius: 3px; background: none; font-family: 'Hanken Grotesk', sans-serif; font-size: 1.0625rem; font-weight: 700; line-height: 1.2; cursor: pointer; transition: background-color .16s, color .16s, border-color .16s, scale .12s; border-color: var(--cochineal, #b3124f); background: #fff; color: var(--cochineal, #b3124f); } .ds-second:hover:not(:disabled) { background: var(--cochineal, #b3124f); color: #fff; } .ds-second:active { scale: .975; } .ds-second:focus-visible { outline: 3px solid #f2a900; outline-offset: 2px; box-shadow: 0 0 0 2px #23306f; } .ds-second:disabled { border-color: #d3dbea; background: none; color: #4f5c8c; cursor: not-allowed; } @media (prefers-reduced-motion: reduce) { .ds-second { transition-property: background-color, color, border-color; } }"
+    },
+    {
+      "name": "Quiet Button",
+      "kind": "button",
+      "refersTo": "button-quiet",
+      "description": "Text-only action such as Cancel or Add part.",
+      "html": "<button class=\"ds-quiet\">Cancelar</button>",
+      "css": ".ds-quiet { display: inline-flex; align-items: center; justify-content: center; gap: 8px; box-sizing: border-box; min-height: 44px; padding: 9px 18px; border: 2px solid transparent; border-radius: 3px; background: none; font-family: 'Hanken Grotesk', sans-serif; font-size: 1.0625rem; font-weight: 700; line-height: 1.2; cursor: pointer; transition: background-color .16s, color .16s, border-color .16s, scale .12s; color: var(--soft, #4f5c8c); } .ds-quiet:hover:not(:disabled) { background: #e6ebf5; color: var(--ink, #1b2453); } .ds-quiet:active { scale: .975; } .ds-quiet:focus-visible { outline: 3px solid #f2a900; outline-offset: 2px; box-shadow: 0 0 0 2px #23306f; } .ds-quiet:disabled { color: #6b7496; cursor: not-allowed; } @media (prefers-reduced-motion: reduce) { .ds-quiet { transition-property: background-color, color, border-color; } }"
+    },
+    {
+      "name": "Remove Button",
+      "kind": "button",
+      "refersTo": "button-remove",
+      "description": "Takes a person, part or meeting out.",
+      "html": "<button class=\"ds-remove\">Eliminar reunión</button>",
+      "css": ".ds-remove { display: inline-flex; align-items: center; justify-content: center; gap: 8px; box-sizing: border-box; min-height: 44px; padding: 9px 18px; border: 2px solid transparent; border-radius: 3px; background: none; font-family: 'Hanken Grotesk', sans-serif; font-size: 1.0625rem; font-weight: 700; line-height: 1.2; cursor: pointer; transition: background-color .16s, color .16s, border-color .16s, scale .12s; color: var(--cochineal, #b3124f); } .ds-remove:hover:not(:disabled) { background: #f9e3eb; color: var(--cochineal-deep, #8d0c3d); } .ds-remove:active { scale: .975; } .ds-remove:focus-visible { outline: 3px solid #f2a900; outline-offset: 2px; box-shadow: 0 0 0 2px #23306f; }  @media (prefers-reduced-motion: reduce) { .ds-remove { transition-property: background-color, color, border-color; } }"
+    },
+    {
+      "name": "Field",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "Label above, hint or error below.",
+      "html": "<div class=\"ds-field\"><label for=\"ds-name\">Nombre</label><input id=\"ds-name\" type=\"text\"></div>",
+      "css": ".ds-field { display: grid; gap: 6px; font-family: 'Hanken Grotesk', sans-serif; font-size: 1.0625rem; color: #1b2453; } .ds-field label { font-weight: 700; } .ds-field input { box-sizing: border-box; width: 100%; min-height: 48px; padding: 10px 14px; border: 1.5px solid #7f8cb0; border-radius: 3px; background: #fff; color: #1b2453; font: inherit; } .ds-field input:hover { border-color: #23306f; } .ds-field input[aria-invalid=\"true\"] { border: 2px solid #b3124f; } .ds-field input:focus-visible { outline: 3px solid #f2a900; outline-offset: 2px; box-shadow: 0 0 0 2px #23306f; }"
+    },
+    {
+      "name": "Week Tabs",
+      "kind": "nav",
+      "refersTo": "week-tab-current",
+      "description": "The strip of coming weeks; the open one is marigold.",
+      "html": "<nav class=\"ds-weeks\" aria-label=\"Semanas\"><a href=\"#\" aria-current=\"page\">21–27 dic.<small>Faltan 3</small></a><a href=\"#\">4–10 ene.<small>Faltan 10</small></a></nav>",
+      "css": ".ds-weeks { display: flex; gap: 4px; background: #182253; font-family: 'Hanken Grotesk', sans-serif; } .ds-weeks a { padding: 9px 14px 11px; color: #fff; font-size: 1rem; font-weight: 600; line-height: 1.25; text-decoration: none; transition: background-color .16s; } .ds-weeks a:hover { background: rgb(255 255 255 / .14); } .ds-weeks small { display: block; font-size: .875rem; font-weight: 400; color: #c6cfee; } .ds-weeks a[aria-current] { background: #f2a900; color: #182253; } .ds-weeks a[aria-current] small { color: #182253; } .ds-weeks a:focus-visible { outline: 3px solid #f2a900; outline-offset: 2px; box-shadow: 0 0 0 2px #23306f; }"
+    },
+    {
+      "name": "Woven Band",
+      "kind": "custom",
+      "description": "An assigned part: the motif of its person, with the shuttle resting until the week is saved. Static copy of what weave.js draws.",
+      "html": "<div class=\"ds-band\"><svg class=\"ds-cloth\" viewBox=\"0 0 52 17\" preserveAspectRatio=\"xMidYMid slice\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><rect width=\"52\" height=\"17\" fill=\"#b3124f\"/><rect y=\"1\" width=\"52\" height=\"1\" fill=\"#f2a900\"/><rect y=\"15\" width=\"52\" height=\"1\" fill=\"#f2a900\"/><rect x=\"6\" y=\"4\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"5\" y=\"5\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"6\" y=\"5\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"7\" y=\"5\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"4\" y=\"6\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"5\" y=\"6\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"6\" y=\"6\" width=\"1\" height=\"1\" fill=\"#ffffff\"/><rect x=\"7\" y=\"6\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"8\" y=\"6\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"3\" y=\"7\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"4\" y=\"7\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"5\" y=\"7\" width=\"1\" height=\"1\" fill=\"#ffffff\"/><rect x=\"6\" y=\"7\" width=\"1\" height=\"1\" fill=\"#ffffff\"/><rect x=\"7\" y=\"7\" width=\"1\" height=\"1\" fill=\"#ffffff\"/><rect x=\"8\" y=\"7\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"9\" y=\"7\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"2\" y=\"8\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"3\" y=\"8\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"4\" y=\"8\" width=\"1\" height=\"1\" fill=\"#ffffff\"/><rect x=\"5\" y=\"8\" width=\"1\" height=\"1\" fill=\"#ffffff\"/><rect x=\"6\" y=\"8\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"7\" y=\"8\" width=\"1\" height=\"1\" fill=\"#ffffff\"/><rect x=\"8\" y=\"8\" width=\"1\" height=\"1\" fill=\"#ffffff\"/><rect x=\"9\" y=\"8\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"10\" y=\"8\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"3\" y=\"9\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"4\" y=\"9\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"5\" y=\"9\" width=\"1\" height=\"1\" fill=\"#ffffff\"/><rect x=\"6\" y=\"9\" width=\"1\" height=\"1\" fill=\"#ffffff\"/><rect x=\"7\" y=\"9\" width=\"1\" height=\"1\" fill=\"#ffffff\"/><rect x=\"8\" y=\"9\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"9\" y=\"9\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"4\" y=\"10\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"5\" y=\"10\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"6\" y=\"10\" width=\"1\" height=\"1\" fill=\"#ffffff\"/><rect x=\"7\" y=\"10\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"8\" y=\"10\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"5\" y=\"11\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"6\" y=\"11\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"7\" y=\"11\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"6\" y=\"12\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"19\" y=\"4\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"18\" y=\"5\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"19\" y=\"5\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"20\" y=\"5\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"17\" y=\"6\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"18\" y=\"6\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"19\" y=\"6\" width=\"1\" height=\"1\" fill=\"#ffffff\"/><rect x=\"20\" y=\"6\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"21\" y=\"6\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"16\" y=\"7\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"17\" y=\"7\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"18\" y=\"7\" width=\"1\" height=\"1\" fill=\"#ffffff\"/><rect x=\"19\" y=\"7\" width=\"1\" height=\"1\" fill=\"#ffffff\"/><rect x=\"20\" y=\"7\" width=\"1\" height=\"1\" fill=\"#ffffff\"/><rect x=\"21\" y=\"7\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"22\" y=\"7\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"15\" y=\"8\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"16\" y=\"8\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"17\" y=\"8\" width=\"1\" height=\"1\" fill=\"#ffffff\"/><rect x=\"18\" y=\"8\" width=\"1\" height=\"1\" fill=\"#ffffff\"/><rect x=\"19\" y=\"8\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"20\" y=\"8\" width=\"1\" height=\"1\" fill=\"#ffffff\"/><rect x=\"21\" y=\"8\" width=\"1\" height=\"1\" fill=\"#ffffff\"/><rect x=\"22\" y=\"8\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"23\" y=\"8\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"16\" y=\"9\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"17\" y=\"9\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"18\" y=\"9\" width=\"1\" height=\"1\" fill=\"#ffffff\"/><rect x=\"19\" y=\"9\" width=\"1\" height=\"1\" fill=\"#ffffff\"/><rect x=\"20\" y=\"9\" width=\"1\" height=\"1\" fill=\"#ffffff\"/><rect x=\"21\" y=\"9\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"22\" y=\"9\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"17\" y=\"10\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"18\" y=\"10\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"19\" y=\"10\" width=\"1\" height=\"1\" fill=\"#ffffff\"/><rect x=\"20\" y=\"10\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"21\" y=\"10\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"18\" y=\"11\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"19\" y=\"11\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"20\" y=\"11\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"19\" y=\"12\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"32\" y=\"4\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"31\" y=\"5\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"32\" y=\"5\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"33\" y=\"5\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"30\" y=\"6\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"31\" y=\"6\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"32\" y=\"6\" width=\"1\" height=\"1\" fill=\"#ffffff\"/><rect x=\"33\" y=\"6\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"34\" y=\"6\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"29\" y=\"7\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"30\" y=\"7\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"31\" y=\"7\" width=\"1\" height=\"1\" fill=\"#ffffff\"/><rect x=\"32\" y=\"7\" width=\"1\" height=\"1\" fill=\"#ffffff\"/><rect x=\"33\" y=\"7\" width=\"1\" height=\"1\" fill=\"#ffffff\"/><rect x=\"34\" y=\"7\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"35\" y=\"7\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"28\" y=\"8\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"29\" y=\"8\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"30\" y=\"8\" width=\"1\" height=\"1\" fill=\"#ffffff\"/><rect x=\"31\" y=\"8\" width=\"1\" height=\"1\" fill=\"#ffffff\"/><rect x=\"32\" y=\"8\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"33\" y=\"8\" width=\"1\" height=\"1\" fill=\"#ffffff\"/><rect x=\"34\" y=\"8\" width=\"1\" height=\"1\" fill=\"#ffffff\"/><rect x=\"35\" y=\"8\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"36\" y=\"8\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"29\" y=\"9\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"30\" y=\"9\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"31\" y=\"9\" width=\"1\" height=\"1\" fill=\"#ffffff\"/><rect x=\"32\" y=\"9\" width=\"1\" height=\"1\" fill=\"#ffffff\"/><rect x=\"33\" y=\"9\" width=\"1\" height=\"1\" fill=\"#ffffff\"/><rect x=\"34\" y=\"9\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"35\" y=\"9\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"30\" y=\"10\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"31\" y=\"10\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"32\" y=\"10\" width=\"1\" height=\"1\" fill=\"#ffffff\"/><rect x=\"33\" y=\"10\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"34\" y=\"10\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"31\" y=\"11\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"32\" y=\"11\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"33\" y=\"11\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"32\" y=\"12\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"45\" y=\"4\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"44\" y=\"5\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"45\" y=\"5\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"46\" y=\"5\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"43\" y=\"6\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"44\" y=\"6\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"45\" y=\"6\" width=\"1\" height=\"1\" fill=\"#ffffff\"/><rect x=\"46\" y=\"6\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"47\" y=\"6\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"42\" y=\"7\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"43\" y=\"7\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"44\" y=\"7\" width=\"1\" height=\"1\" fill=\"#ffffff\"/><rect x=\"45\" y=\"7\" width=\"1\" height=\"1\" fill=\"#ffffff\"/><rect x=\"46\" y=\"7\" width=\"1\" height=\"1\" fill=\"#ffffff\"/><rect x=\"47\" y=\"7\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"48\" y=\"7\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"41\" y=\"8\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"42\" y=\"8\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"43\" y=\"8\" width=\"1\" height=\"1\" fill=\"#ffffff\"/><rect x=\"44\" y=\"8\" width=\"1\" height=\"1\" fill=\"#ffffff\"/><rect x=\"45\" y=\"8\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"46\" y=\"8\" width=\"1\" height=\"1\" fill=\"#ffffff\"/><rect x=\"47\" y=\"8\" width=\"1\" height=\"1\" fill=\"#ffffff\"/><rect x=\"48\" y=\"8\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"49\" y=\"8\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"42\" y=\"9\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"43\" y=\"9\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"44\" y=\"9\" width=\"1\" height=\"1\" fill=\"#ffffff\"/><rect x=\"45\" y=\"9\" width=\"1\" height=\"1\" fill=\"#ffffff\"/><rect x=\"46\" y=\"9\" width=\"1\" height=\"1\" fill=\"#ffffff\"/><rect x=\"47\" y=\"9\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"48\" y=\"9\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"43\" y=\"10\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"44\" y=\"10\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"45\" y=\"10\" width=\"1\" height=\"1\" fill=\"#ffffff\"/><rect x=\"46\" y=\"10\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"47\" y=\"10\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"44\" y=\"11\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"45\" y=\"11\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"46\" y=\"11\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"45\" y=\"12\" width=\"1\" height=\"1\" fill=\"#f2a900\"/></svg><i class=\"ds-shuttle\" title=\"Sin guardar\"></i></div>",
+      "css": ".ds-band { position: relative; width: 260px; height: 85px; border-bottom: 4px solid #23306f; } .ds-cloth { display: block; width: 100%; height: 100%; } .ds-shuttle { position: absolute; box-sizing: border-box; right: -14px; top: calc(50% - 6px); width: 44px; height: 12px; border-radius: 50%; background: #f2a900; border: 2px solid #182253; }"
+    },
+    {
+      "name": "Bare Warp",
+      "kind": "custom",
+      "description": "A part with nobody assigned.",
+      "html": "<div class=\"ds-bare\" aria-hidden=\"true\"></div>",
+      "css": ".ds-bare { width: 260px; height: 84px; border-bottom: 4px solid #23306f; background: repeating-linear-gradient(90deg, transparent 0 1px, #8e9cba 1px 2px, transparent 2px 10px), #dbe2ee; }"
+    },
+    {
+      "name": "Person Row",
+      "kind": "custom",
+      "refersTo": "person-row-selected",
+      "description": "A person in the picker, with their swatch and last assignment.",
+      "html": "<button class=\"ds-person\" aria-pressed=\"true\"><svg class=\"ds-cloth\" viewBox=\"9.5 0 20 17\" preserveAspectRatio=\"xMidYMid slice\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><rect width=\"52\" height=\"17\" fill=\"#b3124f\"/><rect y=\"1\" width=\"52\" height=\"1\" fill=\"#f2a900\"/><rect y=\"15\" width=\"52\" height=\"1\" fill=\"#f2a900\"/><rect x=\"6\" y=\"4\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"5\" y=\"5\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"6\" y=\"5\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"7\" y=\"5\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"4\" y=\"6\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"5\" y=\"6\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"6\" y=\"6\" width=\"1\" height=\"1\" fill=\"#ffffff\"/><rect x=\"7\" y=\"6\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"8\" y=\"6\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"3\" y=\"7\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"4\" y=\"7\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"5\" y=\"7\" width=\"1\" height=\"1\" fill=\"#ffffff\"/><rect x=\"6\" y=\"7\" width=\"1\" height=\"1\" fill=\"#ffffff\"/><rect x=\"7\" y=\"7\" width=\"1\" height=\"1\" fill=\"#ffffff\"/><rect x=\"8\" y=\"7\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"9\" y=\"7\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"2\" y=\"8\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"3\" y=\"8\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"4\" y=\"8\" width=\"1\" height=\"1\" fill=\"#ffffff\"/><rect x=\"5\" y=\"8\" width=\"1\" height=\"1\" fill=\"#ffffff\"/><rect x=\"6\" y=\"8\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"7\" y=\"8\" width=\"1\" height=\"1\" fill=\"#ffffff\"/><rect x=\"8\" y=\"8\" width=\"1\" height=\"1\" fill=\"#ffffff\"/><rect x=\"9\" y=\"8\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"10\" y=\"8\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"3\" y=\"9\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"4\" y=\"9\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"5\" y=\"9\" width=\"1\" height=\"1\" fill=\"#ffffff\"/><rect x=\"6\" y=\"9\" width=\"1\" height=\"1\" fill=\"#ffffff\"/><rect x=\"7\" y=\"9\" width=\"1\" height=\"1\" fill=\"#ffffff\"/><rect x=\"8\" y=\"9\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"9\" y=\"9\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"4\" y=\"10\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"5\" y=\"10\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"6\" y=\"10\" width=\"1\" height=\"1\" fill=\"#ffffff\"/><rect x=\"7\" y=\"10\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"8\" y=\"10\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"5\" y=\"11\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"6\" y=\"11\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"7\" y=\"11\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"6\" y=\"12\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"19\" y=\"4\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"18\" y=\"5\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"19\" y=\"5\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"20\" y=\"5\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"17\" y=\"6\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"18\" y=\"6\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"19\" y=\"6\" width=\"1\" height=\"1\" fill=\"#ffffff\"/><rect x=\"20\" y=\"6\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"21\" y=\"6\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"16\" y=\"7\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"17\" y=\"7\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"18\" y=\"7\" width=\"1\" height=\"1\" fill=\"#ffffff\"/><rect x=\"19\" y=\"7\" width=\"1\" height=\"1\" fill=\"#ffffff\"/><rect x=\"20\" y=\"7\" width=\"1\" height=\"1\" fill=\"#ffffff\"/><rect x=\"21\" y=\"7\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"22\" y=\"7\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"15\" y=\"8\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"16\" y=\"8\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"17\" y=\"8\" width=\"1\" height=\"1\" fill=\"#ffffff\"/><rect x=\"18\" y=\"8\" width=\"1\" height=\"1\" fill=\"#ffffff\"/><rect x=\"19\" y=\"8\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"20\" y=\"8\" width=\"1\" height=\"1\" fill=\"#ffffff\"/><rect x=\"21\" y=\"8\" width=\"1\" height=\"1\" fill=\"#ffffff\"/><rect x=\"22\" y=\"8\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"23\" y=\"8\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"16\" y=\"9\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"17\" y=\"9\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"18\" y=\"9\" width=\"1\" height=\"1\" fill=\"#ffffff\"/><rect x=\"19\" y=\"9\" width=\"1\" height=\"1\" fill=\"#ffffff\"/><rect x=\"20\" y=\"9\" width=\"1\" height=\"1\" fill=\"#ffffff\"/><rect x=\"21\" y=\"9\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"22\" y=\"9\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"17\" y=\"10\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"18\" y=\"10\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"19\" y=\"10\" width=\"1\" height=\"1\" fill=\"#ffffff\"/><rect x=\"20\" y=\"10\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"21\" y=\"10\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"18\" y=\"11\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"19\" y=\"11\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"20\" y=\"11\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"19\" y=\"12\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"32\" y=\"4\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"31\" y=\"5\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"32\" y=\"5\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"33\" y=\"5\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"30\" y=\"6\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"31\" y=\"6\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"32\" y=\"6\" width=\"1\" height=\"1\" fill=\"#ffffff\"/><rect x=\"33\" y=\"6\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"34\" y=\"6\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"29\" y=\"7\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"30\" y=\"7\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"31\" y=\"7\" width=\"1\" height=\"1\" fill=\"#ffffff\"/><rect x=\"32\" y=\"7\" width=\"1\" height=\"1\" fill=\"#ffffff\"/><rect x=\"33\" y=\"7\" width=\"1\" height=\"1\" fill=\"#ffffff\"/><rect x=\"34\" y=\"7\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"35\" y=\"7\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"28\" y=\"8\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"29\" y=\"8\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"30\" y=\"8\" width=\"1\" height=\"1\" fill=\"#ffffff\"/><rect x=\"31\" y=\"8\" width=\"1\" height=\"1\" fill=\"#ffffff\"/><rect x=\"32\" y=\"8\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"33\" y=\"8\" width=\"1\" height=\"1\" fill=\"#ffffff\"/><rect x=\"34\" y=\"8\" width=\"1\" height=\"1\" fill=\"#ffffff\"/><rect x=\"35\" y=\"8\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"36\" y=\"8\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"29\" y=\"9\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"30\" y=\"9\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"31\" y=\"9\" width=\"1\" height=\"1\" fill=\"#ffffff\"/><rect x=\"32\" y=\"9\" width=\"1\" height=\"1\" fill=\"#ffffff\"/><rect x=\"33\" y=\"9\" width=\"1\" height=\"1\" fill=\"#ffffff\"/><rect x=\"34\" y=\"9\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"35\" y=\"9\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"30\" y=\"10\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"31\" y=\"10\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"32\" y=\"10\" width=\"1\" height=\"1\" fill=\"#ffffff\"/><rect x=\"33\" y=\"10\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"34\" y=\"10\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"31\" y=\"11\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"32\" y=\"11\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"33\" y=\"11\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"32\" y=\"12\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"45\" y=\"4\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"44\" y=\"5\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"45\" y=\"5\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"46\" y=\"5\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"43\" y=\"6\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"44\" y=\"6\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"45\" y=\"6\" width=\"1\" height=\"1\" fill=\"#ffffff\"/><rect x=\"46\" y=\"6\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"47\" y=\"6\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"42\" y=\"7\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"43\" y=\"7\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"44\" y=\"7\" width=\"1\" height=\"1\" fill=\"#ffffff\"/><rect x=\"45\" y=\"7\" width=\"1\" height=\"1\" fill=\"#ffffff\"/><rect x=\"46\" y=\"7\" width=\"1\" height=\"1\" fill=\"#ffffff\"/><rect x=\"47\" y=\"7\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"48\" y=\"7\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"41\" y=\"8\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"42\" y=\"8\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"43\" y=\"8\" width=\"1\" height=\"1\" fill=\"#ffffff\"/><rect x=\"44\" y=\"8\" width=\"1\" height=\"1\" fill=\"#ffffff\"/><rect x=\"45\" y=\"8\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"46\" y=\"8\" width=\"1\" height=\"1\" fill=\"#ffffff\"/><rect x=\"47\" y=\"8\" width=\"1\" height=\"1\" fill=\"#ffffff\"/><rect x=\"48\" y=\"8\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"49\" y=\"8\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"42\" y=\"9\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"43\" y=\"9\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"44\" y=\"9\" width=\"1\" height=\"1\" fill=\"#ffffff\"/><rect x=\"45\" y=\"9\" width=\"1\" height=\"1\" fill=\"#ffffff\"/><rect x=\"46\" y=\"9\" width=\"1\" height=\"1\" fill=\"#ffffff\"/><rect x=\"47\" y=\"9\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"48\" y=\"9\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"43\" y=\"10\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"44\" y=\"10\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"45\" y=\"10\" width=\"1\" height=\"1\" fill=\"#ffffff\"/><rect x=\"46\" y=\"10\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"47\" y=\"10\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"44\" y=\"11\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"45\" y=\"11\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"46\" y=\"11\" width=\"1\" height=\"1\" fill=\"#f2a900\"/><rect x=\"45\" y=\"12\" width=\"1\" height=\"1\" fill=\"#f2a900\"/></svg><span class=\"ds-who\"><strong>Hugo Rivas</strong><small>Última vez: hace 1 semana</small></span></button>",
+      "css": ".ds-person { display: flex; align-items: center; gap: 14px; box-sizing: border-box; width: 100%; max-width: 404px; min-height: 60px; padding: 6px 10px; border: 2px solid transparent; border-radius: 3px; background: none; color: #1b2453; font-family: 'Hanken Grotesk', sans-serif; font-size: 1.0625rem; line-height: 1.2; text-align: left; cursor: pointer; transition: background-color .16s, scale .12s; } .ds-person .ds-cloth { flex: none; width: 52px; height: 44px; } .ds-person strong { font-weight: 700; } .ds-who small { display: block; font-size: .9375rem; color: #4f5c8c; } .ds-person:hover { background: #eef2f9; } .ds-person[aria-pressed=\"true\"] { background: #fff1cc; } .ds-person:active { scale: .975; } .ds-person:focus-visible { outline: 3px solid #f2a900; outline-offset: 2px; box-shadow: 0 0 0 2px #23306f; } @media (prefers-reduced-motion: reduce) { .ds-person { transition-property: background-color; } }"
+    },
+    {
+      "name": "Notice",
+      "kind": "custom",
+      "refersTo": "notice",
+      "description": "Pop-up message at the bottom of the window.",
+      "html": "<p class=\"ds-notice\" role=\"status\">La semana se ha guardado.<button aria-label=\"Cerrar\"><svg viewBox=\"0 0 20 20\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"square\"><path d=\"M4.5 4.5l11 11M15.5 4.5l-11 11\"/></svg></button></p>",
+      "css": ".ds-notice { display: inline-flex; align-items: center; gap: 12px; margin: 0; padding: 6px 6px 6px 18px; border-radius: 6px; background: #182253; color: #fff; font-family: 'Hanken Grotesk', sans-serif; font-size: 1.0625rem; font-weight: 600; box-shadow: 0 10px 30px -10px rgb(18 26 72 / .6); } .ds-notice button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 3px; background: none; color: #fff; cursor: pointer; transition: scale .12s; } .ds-notice button:hover { background: rgb(255 255 255 / .15); } .ds-notice button:active { scale: .975; } .ds-notice button:focus-visible { outline: 3px solid #f2a900; outline-offset: 2px; box-shadow: 0 0 0 2px #23306f; } @media (prefers-reduced-motion: reduce) { .ds-notice button { transition: none; } }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Week on the Loom",
+    "overview": "A week is a cloth on the loom. Each part of the meeting is a band as tall as the part is long. Choosing a person weaves the band in; a part without a person stays bare thread. The cloth sits on the left and every band lines up with its row on the right, so the gaps are visible before a word is read.\n\nEverything outside the cloth is plain: an indigo bar, a cool pale ground, square-cut controls, one typeface. The colour and pattern belong to the weave. It refuses the grey task list with status chips.\n\nThe system covers every screen of the web app. The PDF and the emails are not part of it yet: do not take rules from them or assume these rules apply there.",
+    "keyCharacteristics": [
+      "Cloth drawn thread by thread on canvas, never a picture of cloth.",
+      "The number of people missing is the largest text on the planner.",
+      "One filled action at a time.",
+      "Complete layouts for computer and phone.",
+      "Spanish and English throughout."
+    ],
+    "rules": [
+      {
+        "name": "The Section Ink Rule",
+        "body": "As heading text, Ministry uses `ministry-ink` and Living as Christians uses `living-ink`. Marigold is never text on the pale ground.",
+        "section": "colors"
+      },
+      {
+        "name": "The Woven Colour Rule",
+        "body": "Section colours fill cloth and tint section headings. They never fill rows, cards or badges.",
+        "section": "colors"
+      },
+      {
+        "name": "The Official Wording Rule",
+        "body": "The app never rewrites, shortens or translates the programme's text. \"3. Bible Reading (4 min.) Eze 8:7-18\" may be shown as a title and its details, but the stored title stays whole. Only the person planning can edit it.",
+        "section": "typography"
+      },
+      {
+        "name": "The Minutes Rule",
+        "body": "A part's row is at least `max(84, 72 + min(minutes, 30) × 3.6)` px tall: 84 for 3 minutes, 108 for 10, 126 for 15, 180 for 30. Its motif rows are at most `ceil(minutes / 10)`, and only as many as fit whole. Taller text can stretch a band, but never adds motif rows beyond that limit.",
+        "section": "layout"
+      },
+      {
+        "name": "The Fades Only Rule",
+        "body": "Under `prefers-reduced-motion`, nothing travels, weaves or scales over time. Changes only fade: a band fades in at 160ms already woven.",
+        "section": "components"
+      }
+    ],
+    "dos": [
+      "Do leave a part with nobody assigned as bare warp, on every screen that shows cloth.",
+      "Do keep band height and motif rows tied to the part's minutes.",
+      "Do keep the shuttle on every band changed until the week is saved, and remove it only then.",
+      "Do centre every new motif on a diamond, ring or square, and check the whole figure at swatch size.",
+      "Do add every interface text to both `resources/lang/es` and `resources/lang/en`.",
+      "Do show who will receive an email before sending it."
+    ],
+    "donts": [
+      "Don't put a cross in any motif, in the centre or in the outline.",
+      "Don't use church or holiday imagery, or jw.org logos or artwork.",
+      "Don't use pattern outside cloth and the logo: no patterned backgrounds, borders, buttons or dividers.",
+      "Don't use bare warp as decoration or as a loading state; it means nobody is assigned. The loom's own beam and fringe are the exception.",
+      "Don't alter the programme's wording.",
+      "Don't put two filled cochineal buttons in the same view.",
+      "Don't apply this system to the PDF or the emails until they are redesigned."
+    ]
+  }
+}

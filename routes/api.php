@@ -1,7 +1,9 @@
 <?php
 
 use Illuminate\Http\Request;
+use App\Http\Controllers\MeetingController;
 use App\Http\Resources\UserCollection;
+use Illuminate\Support\Facades\Route;
 
 /*
 |--------------------------------------------------------------------------
@@ -22,5 +24,5 @@ Route::middleware('auth:api')->get('/users', function (Request $request) {
     return  UserCollection::collection(App\User::all());
 });
 
-Route::middleware('auth:api')->post('/meeting/create', 'MeetingController@store');
-Route::middleware('auth:api')->delete('/meeting/delete/{meeting}', 'MeetingController@delete');
+Route::middleware('auth:api')->post('/meeting/create', [MeetingController::class, 'store']);
+Route::middleware('auth:api')->delete('/meeting/delete/{meeting}', [MeetingController::class, 'delete']);

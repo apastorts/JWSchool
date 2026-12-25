@@ -1,0 +1,29 @@
+{
+  "resources/css/app.css": {
+    "file": "assets/app-D62BJET5.css",
+    "name": "app",
+    "names": [
+      "app.css"
+    ],
+    "src": "resources/css/app.css",
+    "isEntry": true,
+    "assets": [
+      "assets/hanken-grotesk-latin-ext-BzvT_elb.woff2",
+      "assets/hanken-grotesk-latin-KjBMhMia.woff2"
+    ]
+  },
+  "resources/fonts/hanken-grotesk-latin-ext.woff2": {
+    "file": "assets/hanken-grotesk-latin-ext-BzvT_elb.woff2",
+    "src": "resources/fonts/hanken-grotesk-latin-ext.woff2"
+  },
+  "resources/fonts/hanken-grotesk-latin.woff2": {
+    "file": "assets/hanken-grotesk-latin-KjBMhMia.woff2",
+    "src": "resources/fonts/hanken-grotesk-latin.woff2"
+  },
+  "resources/js/app.js": {
+    "file": "assets/app-BX1hlAaN.js",
+    "name": "app",
+    "src": "resources/js/app.js",
+    "isEntry": true
+  }
+}

@@ -2,91 +2,75 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
 use App\Http\Resources\Meeting as MeetingResource;
 use App\Meeting;
+use App\MeetingService;
 use App\Talk;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class MeetingController extends Controller
 {
     public function store(Request $request)
     {
+        $request->validate([
+            'meetingDate' => 'required|date',
+            'talks' => 'array',
+            'talks.*.*.title' => 'nullable|string|max:255',
+        ]);
 
-       $request->validate([
-         'meetingDate' => 'required'
-       ]);
+        $monday = MeetingService::monday(str_replace(['T', 'Z'], ' ', request('meetingDate')));
 
-       $meeting = Meeting::findOrNew(request('meeting_id'));
-       $meeting->date = carbon(str_replace(['T','Z'],' ', request('meetingDate')))->startOfWeek();
-       $meeting->open = request('open') ? request('open')['id'] : null;
-       $meeting->close = request('close') ? request('close')['id'] : null;
-       $meeting->user_id = auth()->user()->id;
-       $this->deleteTalks($meeting);
+        $meeting = DB::transaction(function () use ($monday) {
+            // One meeting per week, even if it was opened twice before saving.
+            $meeting = Meeting::find(request('meeting_id')) ?? Meeting::whereDate('date', $monday)->first() ?? new Meeting();
+            $meeting->date = $monday;
+            $meeting->user_id = auth()->id();
 
-       $meeting->save();
+            foreach (MeetingService::ROLES as $role) {
+                $meeting->$role = request("$role.id");
+            }
 
-       foreach(request('talks') as $type => $talks){
-         if($talks && $type != 'meetingDate' && $type != 'meeting_id' && $type != 'open' && $type != 'close')
-         {
-           foreach($talks as $talk){
-             $newTalk = new Talk();
-             $newTalk->meeting_id = $meeting->id;
-             $newTalk->type = $type;
-             $newTalk->title = $talk['title'];
-             $newTalk->user_id = isset($talk['user']) ? $talk['user']['id'] : '';
-             $newTalk->partner_id = isset($talk['partner']) ? $talk['partner']['id'] : '';
-             $newTalk->save();
-           }
-         }
-       }
+            $meeting->save();
+            $meeting->talks()->delete();
 
-       return new MeetingResource($meeting);
+            foreach (MeetingService::TYPES as $type) {
+                foreach (request("talks.$type") ?? [] as $talk) {
+                    $newTalk = new Talk();
+                    $newTalk->meeting_id = $meeting->id;
+                    $newTalk->type = $type;
+                    $newTalk->title = $talk['title'] ?? '';
+                    $newTalk->user_id = $talk['user']['id'] ?? null;
+                    $newTalk->partner_id = $talk['partner']['id'] ?? null;
+                    $newTalk->save();
+                }
+            }
+
+            return $meeting;
+        });
+
+        return new MeetingResource($meeting->fresh());
     }
 
     public function show(Meeting $meeting)
     {
-        $meeting->openPray;
-        $meeting->closePray;
-      $meeting->talks = $meeting->talks;
-
-      foreach($meeting->talks as $talk){
-        if($talk->user){
-          $talk->user = $talk->user ? $talk->user : null;
-          $talk->user->role = $talk->user ? $talk->user->role : null;
-        }
-        if($talk->partner){
-          $talk->partner = $talk->partner ? $talk->partner : null;
-          $talk->partner->role = $talk->partner ? $talk->partner->role : null;
-        }
-      }
-
-      return view('meeting.show', compact('meeting'));
+        return redirect('/week/'.carbon($meeting->date)->toDateString());
     }
 
     public function delete(Meeting $meeting)
     {
-      $this->deleteTalks($meeting);
-      $meeting->delete();
+        $meeting->talks()->delete();
+        $meeting->delete();
 
-      return redirect('/');
-    }
-
-    private function deleteTalks(Meeting $meeting)
-    {
-      foreach($meeting->talks as $talk)
-      {
-        $talk->delete();
-      }
+        return redirect('/weeks')->with('status', __('ui.weeks.deleted'));
     }
 
     public function toPDF(Meeting $meeting)
     {
-        $treasures = $meeting->talks->where('type', 'treasures');
-        $ministry = $meeting->talks->where('type', 'ministry');
-        $christianLiving = $meeting->talks->where('type', 'christianLiving');
+        $sections = $meeting->talks->groupBy('type');
+        $pdf = app('dompdf.wrapper');
+        $pdf->loadView('pdf.midweek', compact('meeting', 'sections'));
 
-        $pdf = \App::make('dompdf.wrapper');
-        $pdf->loadHTML(view('pdf.midweek', compact('meeting','treasures', 'ministry', 'christianLiving'))->render());
-        return $pdf->stream();
+        return $pdf->stream(carbon($meeting->date)->toDateString().'.pdf');
     }
 }

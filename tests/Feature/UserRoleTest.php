@@ -8,6 +8,8 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 
 class UserRoleTest extends TestCase
 {
+    use RefreshDatabase;
+
     /**
      * A User has a Role
      *
@@ -15,7 +17,7 @@ class UserRoleTest extends TestCase
      */
     public function test_a_user_has_a_role()
     {
-        $user = factory('App\User')->create();
+        $user = \App\User::factory()->create();
 
         $this->assertNotNull($user->role);
     }

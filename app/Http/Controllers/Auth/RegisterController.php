@@ -40,6 +40,11 @@ class RegisterController extends Controller
         $this->middleware('auth');
     }
 
+    protected function registered($request, $user)
+    {
+        return redirect('/profile')->with('status', __('ui.people.added', ['name' => $request->name]));
+    }
+
     /**
      * Get a validator for an incoming registration request.
      *
