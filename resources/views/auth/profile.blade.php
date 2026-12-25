@@ -11,6 +11,7 @@
                 @if(Auth::user()->congregation)<a href="{{ route('congregation.edit', Auth::user()) }}">{{ __('ui.people.rename') }}</a>@endif</p>
         </div>
         <div class="page-actions">
+            <a class="button quiet" href="{{ route('roles') }}">{{ __('ui.role.title') }}</a>
             <a class="button second" href="{{ route('people.import') }}">{{ __('ui.import.link') }}</a>
             <a class="button main" href="{{ route('user.create') }}">{{ __('ui.people.add') }}</a>
         </div>

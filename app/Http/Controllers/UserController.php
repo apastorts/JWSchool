@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Role;
 use App\User;
 use App\Congregation;
 use Illuminate\Support\Facades\Hash;
@@ -30,11 +31,10 @@ class UserController extends Controller
     {
         $email = ['required', 'string', 'email', 'max:255', Rule::unique('users')->ignore($user)];
 
-        $request->validate([
+        $data = $request->validate(Role::rules() + [
             'name' => ['required', 'string', 'max:255'],
             'email' => $email,
             'password' => ['confirmed'],
-            'role' => 'required',
             'sex' => 'required'
         ]);
 
@@ -43,7 +43,7 @@ class UserController extends Controller
         if(request('password')){
             $user->password = Hash::make(request('password'));
         }
-        $user->role_id = request('role');
+        $user->role_id = Role::idFrom($data);
         $user->sex = request('sex');
         $user->save();
 

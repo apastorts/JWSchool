@@ -43,7 +43,7 @@ class PagesTest extends TestCase
 
         $this->actingAs($user);
 
-        $pages = ['/', '/week/2030-01-07', '/weeks', '/user/create', '/profile', '/profile/import',
+        $pages = ['/', '/week/2030-01-07', '/weeks', '/user/create', '/profile', '/profile/import', '/roles', "/roles/{$user->role_id}",
             '/profile?page=2', "/profile/{$user->id}", "/congregation/{$user->id}"];
 
         foreach ($pages as $page) {

@@ -46,7 +46,7 @@ class PublisherFile
             self::fail(__('ui.import.too_many', ['count' => self::LIMIT]));
         }
 
-        $roles = Role::all()->mapWithKeys(fn ($role) => [self::plain($role->name) => $role->id]);
+        $roles = Role::all()->mapWithKeys(fn ($role) => [Role::plain($role->name) => $role->id]);
         $known = User::pluck('email')->mapWithKeys(fn ($email) => [Str::lower($email) => true]);
         $people = $seen = $errors = [];
         $skipped = 0;
@@ -72,7 +72,7 @@ class PublisherFile
             }
             $seen[$email] = true;
 
-            $role = $roles->get(self::plain($person['role']));
+            $role = $roles->get(Role::plain($person['role']));
             if (! $role && $person['role'] !== '') {
                 $wrong[] = __('ui.import.role', ['role' => $person['role']]);
             }
@@ -150,17 +150,12 @@ class PublisherFile
     private static function match(array $options, string $value): ?string
     {
         foreach ($options as $key => $words) {
-            if (in_array(self::plain($value), $words, true)) {
+            if (in_array(Role::plain($value), $words, true)) {
                 return $key;
             }
         }
 
         return null;
-    }
-
-    private static function plain(string $value): string
-    {
-        return Str::lower(Str::squish(Str::ascii($value)));
     }
 
     private static function fail(string $message): never

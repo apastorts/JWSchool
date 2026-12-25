@@ -18,6 +18,7 @@ return [
         'email' => 'el correo',
         'password' => 'la contraseña',
         'role' => 'el privilegio',
+        'new_role' => 'el nombre del privilegio',
         'sex' => 'el sexo',
     ],
 ];

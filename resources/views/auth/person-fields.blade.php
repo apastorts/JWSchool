@@ -5,7 +5,9 @@
     @foreach($roles as $role)
         <option value="{{ $role->id }}" @selected(old('role', $user->role_id ?? null) == $role->id)>{{ $role->name }}</option>
     @endforeach
+    <option value="{{ App\Role::NEW }}" @selected(old('role') == App\Role::NEW)>{{ __('ui.role.other') }}</option>
 </x-field>
+<div class="new-role"><x-field name="new_role" :label="__('ui.role.new')" autocomplete="off" maxlength="255" /></div>
 <x-field name="sex" type="select" :label="__('ui.form.sex')">
     @foreach(['male', 'female'] as $sex)
         <option value="{{ $sex }}" @selected(old('sex', $user->sex ?? null) == $sex)>{{ __('ui.form.'.$sex) }}</option>

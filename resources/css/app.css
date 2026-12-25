@@ -913,6 +913,30 @@ input[type='file']::file-selector-button {
     font-weight: 700;
     cursor: pointer;
 }
+.field:not(:has(option[value='new']:checked)) + .new-role {
+    display: none;
+}
+.add-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0 12px;
+    margin-bottom: 20px;
+}
+.add-row .field {
+    display: contents;
+}
+.add-row label {
+    grid-column: 1 / -1;
+    margin-bottom: 6px;
+}
+.add-row small {
+    grid-row: 3;
+    grid-column: 1 / -1;
+    margin-top: 6px;
+}
+.back {
+    margin-top: 28px;
+}
 .problems {
     margin-bottom: 28px;
     padding: 16px 20px;
@@ -945,6 +969,13 @@ input[type='file']::file-selector-button {
     font-weight: 700;
 }
 @media (max-width: 480px) {
+    .page-actions .main {
+        order: -1;
+    }
+    .page-actions .quiet {
+        order: 1;
+        margin-left: -20px;
+    }
     .guide dl {
         display: block;
     }

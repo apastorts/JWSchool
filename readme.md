@@ -54,7 +54,7 @@ App\User::forceCreate(['name' => 'My Name', 'email' => 'me@example.com', 'passwo
 
 - Type ``` exit ```, go to http://localhost:8000 and log in with that email and password
 
-`sex` is `male` or `female`. The roles are the ones you can choose from when you add a publisher, so write them in your language.
+`sex` is `male` or `female`. The roles are the ones you can choose from when you add a publisher, so write them in your language. You can add more later in the app.
 
 ## Steps to synchronize with jw.org
 
@@ -86,7 +86,11 @@ The assignments come from the Meeting Workbook (EPUB) published on jw.org. Workb
 2. Download the template, or make a list with the columns name, email, role and sex. The titles can be in English or Spanish
 3. Choose the file and press **Import publishers** (**Importar publicadores**)
 
-The roles must already exist in the app. Emails already in the app are skipped, so the same file can be imported twice. If a row has a mistake nobody is added, and the page says which rows to correct. Passwords are not imported.
+The roles must already exist in the app (see below). Emails already in the app are skipped, so the same file can be imported twice. If a row has a mistake nobody is added, and the page says which rows to correct. Passwords are not imported.
+
+### Roles
+
+Any user can add roles, in **Publishers** > **Roles** (**Publicadores** > **Privilegios**) or by choosing **Other** (**Otro**) in the publisher form. The same page renames them, and deletes those that nobody has.
 
 | Type of User               | Notifications | JW School Access |
 | :------------------------: | :-----------: | :--------------: |

@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\ImportPublishersController;
 use App\Http\Controllers\MeetingController;
+use App\Http\Controllers\RoleController;
 use App\Http\Controllers\SendMailController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\WeekController;
@@ -42,6 +43,11 @@ Route::middleware('auth')->group(function () {
         return view('auth.user', ['user' => $user, 'roles' => Role::all()]);
     })->name('user.edit');
     Route::post('/profile/update/{user}', [UserController::class, 'update'])->name('user.update');
+    Route::get('/roles', [RoleController::class, 'index'])->name('roles');
+    Route::post('/roles', [RoleController::class, 'store']);
+    Route::get('/roles/{role}', [RoleController::class, 'edit'])->name('role.edit');
+    Route::post('/roles/{role}', [RoleController::class, 'update'])->name('role.update');
+    Route::delete('/roles/{role}', [RoleController::class, 'delete'])->name('role.delete');
     Route::get('/congregation/{user}', function (User $user) {
         return view('auth.congregation', compact('user'));
     })->name('congregation.edit');

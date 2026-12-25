@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Auth;
 
+use App\Role;
 use App\User;
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Hash;
@@ -53,11 +54,10 @@ class RegisterController extends Controller
      */
     protected function validator(array $data)
     {
-        return Validator::make($data, [
+        return Validator::make($data, Role::rules() + [
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
             'password' => ['confirmed'],
-            'role' => 'required',
             'sex' => 'required'
         ]);
     }
@@ -76,7 +76,7 @@ class RegisterController extends Controller
         if($data['password']){
           $user->password = Hash::make($data['password']);
         }
-        $user->role_id = $data['role'];
+        $user->role_id = Role::idFrom($data);
         $user->sex = $data['sex'];
         $user->congregation_id = auth()->user()->congregation_id;
         $user->save();
